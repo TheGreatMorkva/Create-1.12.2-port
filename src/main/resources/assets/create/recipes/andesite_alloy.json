@@ -1,0 +1,20 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "BA",
+  "AB"
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:stone",
+   "data": 5
+  },
+  "B": {
+   "type": "forge:ore_dict",
+   "ore": "nuggetIron"
+  }
+ },
+ "result": {
+  "item": "create:andesite_alloy"
+ }
+}

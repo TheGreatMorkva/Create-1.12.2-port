@@ -1,0 +1,15 @@
+{
+ "type": "forge:ore_shapeless",
+ "ingredients": [
+  {
+   "type": "forge:ore_dict",
+   "ore": "logWood"
+  },
+  {
+   "item": "create:andesite_alloy"
+  }
+ ],
+ "result": {
+  "item": "create:andesite_casing"
+ }
+}

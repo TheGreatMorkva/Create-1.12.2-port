@@ -1,0 +1,19 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "CCC",
+  "  A"
+ ],
+ "key": {
+  "A": {
+   "item": "create:andesite_alloy"
+  },
+  "C": {
+   "type": "forge:ore_dict",
+   "ore": "plankWood"
+  }
+ },
+ "result": {
+  "item": "create:hand_crank"
+ }
+}

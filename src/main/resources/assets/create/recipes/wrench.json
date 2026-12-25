@@ -1,0 +1,24 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "GG",
+  "GP",
+  " S"
+ ],
+ "key": {
+  "G": {
+   "type": "forge:ore_dict",
+   "ore": "ingotGold"
+  },
+  "P": {
+   "item": "create:cogwheel"
+  },
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "stickWood"
+  }
+ },
+ "result": {
+  "item": "create:wrench"
+ }
+}

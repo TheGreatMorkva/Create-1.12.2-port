@@ -1,0 +1,11 @@
+[
+  {
+    "modid": "create",
+    "name": "Create (1.12.2 port)",
+    "description": "Личный порт Create с 1.18.2 Forge на 1.12.2 Forge, переписан с нуля.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "authorList": [],
+    "credits": "Оригинальный мод: Creators of Create (MIT)"
+  }
+]

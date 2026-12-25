@@ -1,0 +1,15 @@
+{
+ "type": "forge:ore_shapeless",
+ "ingredients": [
+  {
+   "item": "create:shaft"
+  },
+  {
+   "type": "forge:ore_dict",
+   "ore": "plankWood"
+  }
+ ],
+ "result": {
+  "item": "create:cogwheel"
+ }
+}

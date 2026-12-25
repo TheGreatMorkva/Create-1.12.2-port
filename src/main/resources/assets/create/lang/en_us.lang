@@ -1,0 +1,14 @@
+itemGroup.create=Create
+tile.create.shaft.name=Shaft
+tile.create.cogwheel.name=Cogwheel
+tile.create.large_cogwheel.name=Large Cogwheel
+tile.create.creative_motor.name=Creative Motor
+item.create.wrench.name=Wrench
+tile.create.gearbox.name=Gearbox
+tile.create.clutch.name=Clutch
+tile.create.gearshift.name=Gearshift
+tile.create.hand_crank.name=Hand Crank
+tile.create.andesite_casing.name=Andesite Casing
+tile.create.andesite_alloy_block.name=Andesite Alloy Block
+item.create.andesite_alloy.name=Andesite Alloy
+tile.create.water_wheel.name=Water Wheel
