@@ -38,14 +38,19 @@ jobs:
         restore-keys: |
           ${{ runner.os }}-gradle-
 
-    - name: Build with Gradle
-      run: ./gradlew build
+    - name: Setup Forge workspace
+      run: ./gradlew setupDecompWorkspace --no-daemon
       env:
-        JAVA_HOME: ${{ env.JAVA_HOME }}
+        GRADLE_OPTS: -Xmx3g
+
+    - name: Build with Gradle
+      run: ./gradlew build --no-daemon
+      env:
+        GRADLE_OPTS: -Xmx3g
 
     - name: Upload Mod JAR
       uses: actions/upload-artifact@v4
       with:
-        name: ultracraft-jar
+        name: mod-jar
         path: build/libs/*.jar
         if-no-files-found: error
