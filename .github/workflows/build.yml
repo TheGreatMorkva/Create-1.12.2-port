@@ -1,49 +1,44 @@
-name: Forge 1.12.2 CI
+name: Build
 
 on:
   push:
-    branches: [ "main" ]
   pull_request:
-    branches: [ "main" ]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
-    permissions:
-      contents: read
+    timeout-minutes: 45
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v7
 
-      - name: Set up JDK 8 (Zulu)
-        uses: actions/setup-java@v5
+      # ForgeGradle 2.3 работает только на Java 8
+      - name: Set up JDK 8
+        uses: actions/setup-java@v6
         with:
-          distribution: 'zulu'   # <-- switched from 'temurin' to 'zulu'
+          distribution: temurin
           java-version: '8'
-          cache: 'gradle'
+          cache: gradle
 
-      - name: Validate Gradle wrapper
-        uses: gradle/wrapper-validation-action@v3
-
-      - name: Grant execute permission for gradlew
+      # На случай, если бит запуска потерялся при загрузке файлов в репозиторий
+      - name: Make gradlew executable
         run: chmod +x gradlew
 
-      - name: Setup Forge workspace
-        run: ./gradlew setupDecompWorkspace --no-daemon --stacktrace
-        env:
-          JAVA_OPTS: "-Xmx3G"
+      # Скачивает и подготавливает Minecraft + Forge (без декомпиляции для разработки)
+      - name: Set up CI workspace
+        run: ./gradlew setupCiWorkspace --stacktrace
 
-      - name: Build with Gradle
-        run: ./gradlew build --no-daemon --stacktrace
-        env:
-          JAVA_OPTS: "-Xmx3G"
+      - name: Build
+        run: ./gradlew build --stacktrace
 
-      - name: Upload Mod JAR
-        uses: actions/upload-artifact@v4
+      - name: Upload jar
+        uses: actions/upload-artifact@v7
         with:
-          name: create-port-jar
+          name: create12-jar
           path: build/libs/*.jar
           if-no-files-found: error
