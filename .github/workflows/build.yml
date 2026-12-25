@@ -5,52 +5,45 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+  workflow_dispatch:  # позволяет запускать сборку вручную из вкладки Actions
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     permissions:
       contents: read
 
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - name: Use pre-installed JDK 8
-      run: |
-        echo "JAVA_HOME=$JAVA_HOME_8_X64" >> $GITHUB_ENV
-        echo "$JAVA_HOME_8_X64/bin" >> $GITHUB_PATH
-        java -version
+      - name: Set up JDK 8
+        uses: actions/setup-java@v4
+        with:
+          java-version: '8'
+          distribution: 'temurin'
+          cache: 'gradle'  # автоматическое кэширование Gradle-зависимостей
 
-    - name: Validate Gradle wrapper
-      uses: gradle/wrapper-validation-action@v3
+      - name: Validate Gradle wrapper
+        uses: gradle/wrapper-validation-action@v3
 
-    - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
 
-    - name: Cache Gradle packages
-      uses: actions/cache@v4
-      with:
-        path: |
-          ~/.gradle/caches
-          ~/.gradle/wrapper
-        key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
-        restore-keys: |
-          ${{ runner.os }}-gradle-
+      - name: Setup Forge workspace
+        run: ./gradlew setupDecompWorkspace --no-daemon --stacktrace
+        env:
+          JAVA_OPTS: "-Xmx3G"
 
-    - name: Setup Forge workspace
-      run: ./gradlew setupDecompWorkspace --no-daemon
-      env:
-        GRADLE_OPTS: -Xmx3g
+      - name: Build with Gradle
+        run: ./gradlew build --no-daemon --stacktrace
+        env:
+          JAVA_OPTS: "-Xmx3G"
 
-    - name: Build with Gradle
-      run: ./gradlew build --no-daemon
-      env:
-        GRADLE_OPTS: -Xmx3g
-
-    - name: Upload Mod JAR
-      uses: actions/upload-artifact@v4
-      with:
-        name: mod-jar
-        path: build/libs/*.jar
-        if-no-files-found: error
+      - name: Upload Mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: create-port-jar
+          path: build/libs/*.jar
+          if-no-files-found: error
