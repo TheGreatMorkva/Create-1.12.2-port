@@ -42,7 +42,7 @@ public class AllBlocks {
 
 	private static <T extends Block> T named(T block, String name) {
 		block.setRegistryName(Create12.MODID, name);
-		block.setUnlocalizedName(Create12.MODID + "." + name);
+		block.setTranslationKey(Create12.MODID + "." + name);
 		return block;
 	}
 }

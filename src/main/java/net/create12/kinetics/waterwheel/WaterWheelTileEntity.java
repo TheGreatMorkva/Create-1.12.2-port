@@ -39,7 +39,7 @@ public class WaterWheelTileEntity extends GeneratingKineticTileEntity {
 		List<BlockPos> offsets = new ArrayList<>();
 		for (EnumFacing d : EnumFacing.values())
 			if (d.getAxis() != axis)
-				offsets.add(new BlockPos(d.getFrontOffsetX(), d.getFrontOffsetY(), d.getFrontOffsetZ()));
+				offsets.add(new BlockPos(d.getXOffset(), d.getYOffset(), d.getZOffset()));
 		return offsets;
 	}
 

@@ -32,14 +32,14 @@ public class FluidFlow {
 					d = effectiveDecay(world, neighbour.down(), material);
 					if (d >= 0) {
 						int k = d - (own - 8);
-						x += f.getFrontOffsetX() * k;
-						z += f.getFrontOffsetZ() * k;
+						x += f.getXOffset() * k;
+						z += f.getZOffset() * k;
 					}
 				}
 			} else {
 				int k = d - own;
-				x += f.getFrontOffsetX() * k;
-				z += f.getFrontOffsetZ() * k;
+				x += f.getXOffset() * k;
+				z += f.getZOffset() * k;
 			}
 		}
 
@@ -49,7 +49,7 @@ public class FluidFlow {
 			for (EnumFacing f : EnumFacing.Plane.HORIZONTAL) {
 				BlockPos neighbour = pos.offset(f);
 				if (blocksSide(world, neighbour, f, material) || blocksSide(world, neighbour.up(), f, material)) {
-					flow = flow.normalize().addVector(0, -6, 0);
+					flow = flow.normalize().add(0, -6, 0);
 					break;
 				}
 			}

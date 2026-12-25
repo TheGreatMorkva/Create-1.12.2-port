@@ -13,7 +13,7 @@ public class AllItems {
 
 	private static <T extends Item> T named(T item, String name) {
 		item.setRegistryName(Create12.MODID, name);
-		item.setUnlocalizedName(Create12.MODID + "." + name);
+		item.setTranslationKey(Create12.MODID + "." + name);
 		return item;
 	}
 }

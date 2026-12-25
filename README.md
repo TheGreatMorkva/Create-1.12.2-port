@@ -3,7 +3,7 @@
 Переписан с нуля по исходнику Create 1.18.2 Forge (ветка `mc1.18/dev`, 0.5.1.i). Только для личного использования.
 
 ## Сборка
-- JDK 8, Gradle wrapper 4.9, ForgeGradle 2.3, Forge 1.12.2-14.23.5.2860, маппинги stable_39
+- JDK 8, Gradle wrapper 4.9, ForgeGradle 2.3, Forge 1.12.2-14.23.5.2847, маппинги stable_39
 - `./gradlew setupDecompWorkspace` (один раз), затем `./gradlew runClient` или `./gradlew build`
 
 ## Готово (этап 1: ядро кинетики)
